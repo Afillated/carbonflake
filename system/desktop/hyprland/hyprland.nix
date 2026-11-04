@@ -13,13 +13,11 @@ in
     # for hyprland-git
     package = hyprland;
     portalPackage = hypr-xdg;
-    withUWSM = true;
     xwayland.enable = true;
   };
 
   environment.systemPackages = with pkgs; [
     hyprpicker
-    hyprpolkitagent
     hyprland-qt-support
     hyprcursor
     hyprshot
@@ -30,9 +28,6 @@ in
   ];
 
   environment.sessionVariables = {
-    LIBVA_DRIVER_NAME = "nvidia";
-    __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-    NVD_BACKEND = "direct";
     HYPRCURSOR_THEME = "Bibata-Modern-Classic";
     HYPRCURSOR_SIZE = "32";
   };

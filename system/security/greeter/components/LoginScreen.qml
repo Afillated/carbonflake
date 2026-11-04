@@ -94,8 +94,17 @@ ClippingRectangle {
             selectionColor: "#88960000"
             selectedTextColor: "#967373"
             renderType: Text.NativeRendering
-            Keys.onEscapePressed: {
-                passwordInput.text = "";
+            Keys.onPressed: event => {
+                if (event.key === Qt.Key_Escape) {
+                    if (event.modifiers & Qt.ShiftModifier) {
+                        login.click();
+                        Greeterd.cancelSession();
+                        event.accepted = true;
+                    } else {
+                        passwordInput.text = "";
+                        event.accepted = true;
+                    }
+                }
             }
             cursorDelegate: Rectangle {
                 visible: false
@@ -248,7 +257,7 @@ ClippingRectangle {
             bottom: parent.bottom
             bottomMargin: passwordArea.implicitHeight
             right: closeButton.left
-            rightMargin: passwordArea.implicitWidth*1.4
+            rightMargin: passwordArea.implicitWidth * 1.4
         }
     }
 }

@@ -19,24 +19,49 @@ ClippingRectangle {
         color: "#33967373"
         width: 1
     }
+    focus: true
+    onActiveFocusChanged: {
+        if (activeFocus) {
+            userList.forceActiveFocus();
+        }
+    }
     ListView {
         id: userList
         anchors.fill: parent
         model: Users.userModel
         anchors.margins: 10
         spacing: 8
+        keyNavigationEnabled: true
+        highlightFollowsCurrentItem: true
+        Keys.onReturnPressed: event => {
+            if (currentItem) {
+                currentItem.triggerAction();
+            }
+        }
+        Keys.onEnterPressed: event => {
+            if (currentItem) {
+                currentItem.triggerAction();
+            }
+        }
+        boundsBehavior: Flickable.StopAtBounds
         delegate: Rectangle {
             id: userRec
             required property string nameRole
             property string username: ""
-            color: area.containsMouse ? "#66010101" : "transparent"
+            color: userRec.isSelected ? "#66010101" : "transparent"
+            function triggerAction() {
+                listRec.clicked();
+                Greeterd.createSession(userRec.nameRole);
+            }
+
+            readonly property bool isSelected: area.containsMouse || ListView.isCurrentItem
             Behavior on color {
                 ColorAnimation {
                     duration: 200
                 }
             }
             border {
-                color: area.containsMouse ? "#33967373" : "transparent"
+                color: userRec.isSelected ? "#33967373" : "transparent"
                 Behavior on color {
                     ColorAnimation {
                         duration: 200
@@ -57,7 +82,7 @@ ClippingRectangle {
             Text {
                 text: userRec.username
                 anchors.centerIn: parent
-                color: area.containsMouse ? "#960000" : "#967373"
+                color: userRec.isSelected ? "#960000" : "#967373"
                 Behavior on color {
                     ColorAnimation {
                         duration: 200
@@ -70,10 +95,12 @@ ClippingRectangle {
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 anchors.fill: parent
-                onClicked: {
-                    listRec.clicked();
-                    Greeterd.createSession(userRec.nameRole)
+                onContainsMouseChanged: {
+                    if (containsMouse) {
+                        userList.currentIndex = index;
+                    }
                 }
+                onClicked: userRec.triggerAction()
             }
         }
     }

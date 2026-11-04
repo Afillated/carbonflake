@@ -24,6 +24,9 @@ Scope {
             exclusionMode: ExclusionMode.Ignore
             WlrLayershell.layer: WlrLayer.Bottom
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+            Component.onCompleted: {
+                userssss.forceActiveFocus();
+            }
             ClockWidget {
                 id: cock
                 z: 2
@@ -77,11 +80,11 @@ Scope {
                     bottom: parent.bottom
                     bottomMargin: dae.size * 3
                 }
-                implicitWidth: background.modelData.width / 7
+                implicitWidth: background.modelData.width / 6
                 delegateHeight: dae.size * 1.2
                 fontSize: dae.size / 1.6
+                focus: true
                 onClicked: {
-                    console.log("hi");
                     screen2.state = "open";
                 }
                 ParallelAnimation {
@@ -121,6 +124,9 @@ Scope {
                             duration: 200
                             easing.type: Easing.OutQuad
                         }
+                    }
+                    ScriptAction {
+                        script: userssss.forceActiveFocus()
                     }
                 }
             }

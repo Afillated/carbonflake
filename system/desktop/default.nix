@@ -1,4 +1,9 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 {
   imports = [
     ./hyprland
@@ -9,10 +14,10 @@
     ./scripts
   ];
 
+  environment.pathsToLink = [ "/share/wayland-sessions" ];
   environment.systemPackages = with pkgs; [
     kitty
     libnotify
-    networkmanagerapplet
     wl-clipboard
     clipse
     playerctl
@@ -21,6 +26,7 @@
     xdg-utils
     awww
     elephant
+    config.services.displayManager.sessionData.desktops
   ];
 
   environment.sessionVariables = {
@@ -35,10 +41,6 @@
 
   # for Nautilus
   services.gvfs = {
-    enable = true;
-  };
-
-  programs.uwsm = {
     enable = true;
   };
 

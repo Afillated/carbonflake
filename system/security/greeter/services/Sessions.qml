@@ -26,6 +26,8 @@ Singleton {
                     const parts = line.split('|');
                     if (parts.length >= 2) {
                         let cleanExec = parts[1].replace(/%[a-zA-Z]/g, "").trim();
+                        if (cleanExec.includes("uwsm"))
+                            return;
 
                         sessionModel.append({
                             "name": parts[0].trim(),
