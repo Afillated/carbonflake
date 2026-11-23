@@ -30,12 +30,6 @@
     }
 }
 
-/* svg icon stuff */
-@container body style(--custom-dms-icon: custom) {
-    .wrapper__6e9f8[data-list-item-id='guildsnav___home']:hover > .childWrapper__6e9f8::before, .wrapper__6e9f8[data-list-item-id='guildsnav___home'].selected__6e9f8 > .childWrapper__6e9f8::before {
-        transform: rotate(-360deg);
-    }
-}
 
 body {
     /* font options */

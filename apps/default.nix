@@ -10,7 +10,7 @@
     ./media.nix
     ./diskutils.nix
     ./obs.nix
-    ./notes.nix
+    # ./notes.nix
     ./browsers.nix
     ./cloudflare.nix
   ];

@@ -34,6 +34,12 @@
       nvidiaBusId = "PCI:1:0:0";
       amdgpuBusId = "PCI:100:0:0";
     };
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    # package = config.boot.kernelPackages.nvidiaPackages.latest; Ill advised now(?) use branch instead
+    branch = "latest";
+  };
+
+  # for shader precaching
+  environment.sessionVariables = {
+    __GL_SHADER_DISK_CACHE_SIZE = "32212254720";
   };
 }
