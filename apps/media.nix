@@ -8,7 +8,7 @@
   environment.systemPackages = with pkgs; [
     vlc
     kdePackages.kdenlive
-    davinci-resolve
+    # davinci-resolve
     ffmpeg
     krita
     amberol
@@ -16,7 +16,6 @@
       scripts = [
         mpvScripts.mpv-playlistmanager
         mpvScripts.memo
-        mpvScripts.mpris
         mpvScripts.modernz
       ];
     })
@@ -27,24 +26,26 @@
 
     xdg.config.files."mpv/mpv.conf".text = ''
       hwdec=auto-safe
+      target-colorspace-hint=no
+      tone-mapping=bt.2446a
     '';
 
-    xdg.data.files."applications/davinci-resolve.desktop" = {
-      source = "${
-        pkgs.makeDesktopItem {
-          name = "davinci-resolve";
-          desktopName = "DaVinci Resolve";
-          genericName = "Video Editor";
-          exec = "env QT_QPA_PLATFORM=xcb nvidia-offload davinci-resolve %u";
-          icon = "davinci-resolve";
-          terminal = false;
-          categories = [
-            "AudioVideo"
-            "Video"
-          ];
-        }
-      }/share/applications/davinci-resolve.desktop";
-      clobber = true;
-    };
+    # xdg.data.files."applications/davinci-resolve.desktop" = {
+    #   source = "${
+    #     pkgs.makeDesktopItem {
+    #       name = "davinci-resolve";
+    #       desktopName = "DaVinci Resolve";
+    #       genericName = "Video Editor";
+    #       exec = "env QT_QPA_PLATFORM=xcb nvidia-offload davinci-resolve %u";
+    #       icon = "davinci-resolve";
+    #       terminal = false;
+    #       categories = [
+    #         "AudioVideo"
+    #         "Video"
+    #       ];
+    #     }
+    #   }/share/applications/davinci-resolve.desktop";
+    #   clobber = true;
+    # };
   };
 }

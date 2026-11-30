@@ -27,6 +27,10 @@
     grub-themes = {
       url = "github:jeslie0/nixos-grub-themes";
     };
+    sable = {
+      url = "git+https://git.sable.moe/SableClient/sable-next";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

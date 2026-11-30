@@ -20,7 +20,7 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("qs ipc call sessionPanel open"))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+hl.bind(mainMod .. " + P", hl.dsp.window.pin())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("qs ipc call lockscreen lock"))
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("kitty -e btop --force-utf"))
@@ -28,6 +28,7 @@ hl.bind(mainMod .. " + F11", hl.dsp.window.fullscreen({ "maximised", "toggle" })
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("kitty -e yazi"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("hyprpicker -a -f hex"))
 hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("qs ipc call mainBar toggle"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call wallpicker open"))
 hl.bind(mainMod .. " + G", hl.dsp.window.fullscreen_state({ internal = 1, client = 0, action = "toggle" }))
 
 -- Move focus with mainMod + arrow keys

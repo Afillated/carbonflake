@@ -10,8 +10,8 @@
     (discord.override {
       withVencord = true;
     })
-    element-desktop
     mprisence
+    inputs.sable.packages.${pkgs.stdenv.hostPlatform.system}.sable-desktop
   ];
 
   hjem.users.carbon = {
