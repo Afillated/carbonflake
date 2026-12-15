@@ -94,5 +94,5 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tru
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
 -- Screenshot shortcuts
-hl.bind("Print", hl.dsp.exec_cmd("grimblast copy area"))
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("grimblast copy screen"), { locked = true })
+hl.bind("Print", hl.dsp.exec_cmd("hyprscreenshot --all --action copy"))
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("hyprscreenshot"), { locked = true })

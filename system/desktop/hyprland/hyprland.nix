@@ -1,6 +1,6 @@
 { pkgs, inputs, ... }:
 let
-  grimblast = inputs.hyprland-contrib.packages.${pkgs.stdenv.hostPlatform.system}.grimblast;
+  hyprscreenshot = inputs.hyprscreenshot.packages.${pkgs.stdenv.hostPlatform.system}.default;
   # for hyprland-git
   hyprland = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
   hypr-xdg = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
@@ -20,8 +20,7 @@ in
     hyprpicker
     hyprland-qt-support
     hyprcursor
-    hyprshot
-    grimblast
+    hyprscreenshot
     hypridle
     hyprtoolkit
     hyprshutdown

@@ -8,8 +8,9 @@
       url = "github:0xc000022070/zen-browser-flake";
     };
     nh.url = "github:nix-community/nh";
-    hyprland-contrib = {
-      url = "github:hyprwm/contrib";
+    hyprscreenshot = {
+      url = "github:hyprwm/hyprscreenshot";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     quickshell = {
       url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";

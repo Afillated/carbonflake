@@ -44,9 +44,9 @@ hl.window_rule({
   match      = { class = "kitty", title = "termfilechooser", },
 
   float      = true,
-  size       = { "(monitor_w*0.5)", "(monitor_h*0.6)" },
-  max_size   = { "(monitor_w*0.5)", "(monitor_h*0.6)" },
-  min_size   = { "(monitor_w*0.5)", "(monitor_h*0.6)" },
+  size       = { "(monitor_w*0.6)", "(monitor_h*0.6)" },
+  max_size   = { "(monitor_w*0.6)", "(monitor_h*0.6)" },
+  min_size   = { "(monitor_w*0.6)", "(monitor_h*0.6)" },
   dim_around = true,
 })
 
@@ -55,9 +55,9 @@ hl.window_rule({
   match      = { title = "Select what to share", },
 
   float      = true,
-  size       = { "(monitor_w*0.5)", "(monitor_h*0.6)" },
-  max_size   = { "(monitor_w*0.5)", "(monitor_h*0.6)" },
-  min_size   = { "(monitor_w*0.5)", "(monitor_h*0.6)" },
+  size       = { "(monitor_w*0.6)", "(monitor_h*0.6)" },
+  max_size   = { "(monitor_w*0.6)", "(monitor_h*0.6)" },
+  min_size   = { "(monitor_w*0.6)", "(monitor_h*0.6)" },
   dim_around = true,
 })
 
