@@ -3,5 +3,6 @@
     # ryubing
     # pcsx2
     shadps4-qtlauncher
+    eden
   ];
 }

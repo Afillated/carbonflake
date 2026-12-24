@@ -12,6 +12,7 @@
     ./emulators.nix
     ./modmanagers.nix
     ./launchers.nix
+    ./sunbird.nix
   ];
 
   environment.systemPackages = with pkgs; [

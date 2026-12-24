@@ -2,12 +2,18 @@
   description = "";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    hyprland.url = "github:hyprwm/Hyprland";
+    nixpkgs = {
+      url = "github:nixos/nixpkgs/nixos-unstable";
+    };
+    hyprland = {
+      url = "github:hyprwm/Hyprland";
+    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
     };
-    nh.url = "github:nix-community/nh";
+    nh = {
+      url = "github:nix-community/nh";
+    };
     hyprscreenshot = {
       url = "github:hyprwm/hyprscreenshot";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -31,6 +37,9 @@
     sable = {
       url = "git+https://git.sable.moe/SableClient/sable-next";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixcord = {
+      url = "github:4evy/nixcord";
     };
   };
 

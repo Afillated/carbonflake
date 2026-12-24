@@ -7,9 +7,6 @@
 {
   environment.systemPackages = with pkgs; [
     vesktop
-    (discord.override {
-      withVencord = true;
-    })
     mprisence
     inputs.sable.packages.${pkgs.stdenv.hostPlatform.system}.sable-desktop
   ];
@@ -28,8 +25,6 @@
     };
     files = {
       ".config/vesktop/themes/HorizontalServerList.theme.css".source =
-        ./vesktop-themes/HorizontalServerList.theme.css;
-      ".config/Vencord/themes/HorizontalServerList.theme.css".source =
         ./vesktop-themes/HorizontalServerList.theme.css;
       ".config/vesktop/themes/midnight.theme.css".source = ./vesktop-themes/midnight.theme.css;
     };

@@ -14,8 +14,8 @@
           target = "~/.config/vesktop/themes/midnight-wall.theme.css";
         };
         discord = {
-          template = "midnight.theme.css";
-          target = "~/.config/Vencord/themes/midnight-wall.theme.css";
+          template = "sunbird-midnight.theme.css";
+          target = "~/.local/share/discord-phoenix/sunbird/themes/midnight-wallust.theme.css";
         };
         gtk4 = {
           template = "gtk-colors.css";
